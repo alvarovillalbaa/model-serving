@@ -1,12 +1,15 @@
 # model-inference specification
 
-Last updated: 2026-11-10
+Last updated: 2026-12-26
 
 Status: planned. All runtime capabilities below remain planned.
 
+[Serving and memory estimates](decision-runtime.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/program.md)
+
 ## Responsibility
 
-Inference adapters, model endpoint bindings, request workloads, latency/throughput measurements, and export compatibility.
+Inference adapters, endpoint lifecycle, export compatibility and raw telemetry.
+Independent [workloads and comparisons](https://github.com/alvarovillalbaa/inference-benchmarks/blob/main/docs/specs/decision-workload.md) consume this endpoint.
 
 ## First next work
 
