@@ -1,14 +1,18 @@
 # Model serving specification
 
-Last updated: 2026-11-10
+Last updated: 2026-12-26
 
 Status: planned. These target operations are not implemented commands or APIs.
+
+[Serving and memory estimates](decision-runtime.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/program.md)
 
 ## Consumer and target interface
 
 A user supplies a permitted model artifact from any compatible producer.
 Neither model-pretraining, model-posttraining, Lab, nor a benchmark package is a
 required consumer dependency.
+
+Independent [workloads and comparisons](https://github.com/alvarovillalbaa/inference-benchmarks/blob/main/docs/specs/decision-workload.md) consume the endpoint and its raw telemetry.
 
 - A launch request identifies weights/config/tokenizer and optional adapter
   artifacts with formats/hashes; selects one runtime adapter; supplies resource

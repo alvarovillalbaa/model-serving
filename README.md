@@ -1,6 +1,10 @@
 # model-serving
 
-Last updated: 2026-11-10
+<!-- project-family:start -->
+> **Project family:** [AI Research Lab](https://github.com/alvarovillalbaa#ai-research-lab) · **Area:** Model serving
+<!-- project-family:end -->
+
+Last updated: 2026-12-26
 
 Run explicit model artifacts behind a versioned local or hosted inference endpoint.
 
@@ -8,7 +12,9 @@ Run explicit model artifacts behind a versioned local or hosted inference endpoi
 interfaces, inherited requirements, and a scoped implementation backlog. It has
 no executable engine or installable package.
 
-## Independent consumer
+[Serving and memory estimates](docs/specs/decision-runtime.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/program.md)
+
+## Independent use
 
 A user can load and serve a compatible model or adapter from an external source without installing a training tool or benchmark harness. Clients receive an explicit endpoint/protocol binding.
 
@@ -23,7 +29,7 @@ runtime installation; implementation acceptance is still future work.
 
 This component owns model loading/format compatibility, runtime adapters,
 endpoint launch/status/stop, request handling, serving resource limits and
-observable per-request telemetry.
+observable per-request timing and resource telemetry.
 
 [inference-benchmarks](https://github.com/alvarovillalbaa/inference-benchmarks)
 owns workload design, load generation, latency/throughput/memory/cost
