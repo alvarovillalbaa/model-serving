@@ -4,7 +4,7 @@ Last updated: 2026-12-26
 
 Status: planned. These target operations are not implemented commands or APIs.
 
-[Serving and memory estimates](decision-runtime.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/program.md)
+[Serving and memory estimates](decision-runtime.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/training-factory/README.md)
 
 ## Consumer and target interface
 

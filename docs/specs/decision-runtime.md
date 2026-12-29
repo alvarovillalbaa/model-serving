@@ -1,6 +1,6 @@
 # Serving plan for the five model sizes and typed decisions
 
-[Serving contract](README.md) · [Architecture definitions](https://github.com/alvarovillalbaa/model-architectures/blob/main/docs/specs/family.md) · [Decision experiment](https://github.com/alvarovillalbaa/model-architectures/blob/main/docs/specs/decision-model.md) · [Benchmark owner](https://github.com/alvarovillalbaa/inference-benchmarks/blob/main/docs/specs/decision-workload.md) · [Program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/program.md)
+[Serving contract](README.md) · [Architecture definitions](https://github.com/alvarovillalbaa/model-architectures/blob/main/docs/specs/family.md) · [Decision experiment](https://github.com/alvarovillalbaa/model-architectures/blob/main/docs/specs/decision-model.md) · [Benchmark owner](https://github.com/alvarovillalbaa/inference-benchmarks/blob/main/docs/specs/decision-workload.md) · [Program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/training-factory/README.md)
 
 **Planned first adapter.** Load one local artifact by hash, bind a loopback-only process, validate one request and report one reproducible measurement. No implicit downloads, cloud fallback or deployment. The runtime exposes lifecycle and raw timings. A separate benchmark supplies the workload and interprets observations.
 

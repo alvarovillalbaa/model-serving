@@ -12,7 +12,7 @@ Run explicit model artifacts behind a versioned local or hosted inference endpoi
 interfaces, inherited requirements, and a scoped implementation backlog. It has
 no executable engine or installable package.
 
-[Serving and memory estimates](docs/specs/decision-runtime.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/program.md)
+[Serving and memory estimates](docs/specs/decision-runtime.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/training-factory/README.md)
 
 ## Independent use
 
