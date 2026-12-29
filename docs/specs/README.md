@@ -12,7 +12,7 @@ A user supplies a permitted model artifact from any compatible producer.
 Neither model-pretraining, model-posttraining, Lab, nor a benchmark package is a
 required consumer dependency.
 
-Independent [workloads and comparisons](https://github.com/alvarovillalbaa/inference-benchmarks/blob/main/docs/specs/decision-workload.md) consume the endpoint and its raw telemetry.
+Independent [workloads and comparisons](../../packages/inference-benchmarks/docs/specs/decision-workload.md) consume the endpoint and its raw telemetry.
 
 - A launch request identifies weights/config/tokenizer and optional adapter
   artifacts with formats/hashes; selects one runtime adapter; supplies resource
