@@ -51,4 +51,4 @@ Evaluation quality/safety scoring belongs to Open Evals or another explicit
 consumer, not a second serving-owned evaluation engine.
 
 [Blueprint](blueprint.md) · [Backlog](backlog.md) ·
-[Source history](../sources/README.md)
+[Source history](../../SOURCES.md)

@@ -3,7 +3,7 @@
 Last updated: 2026-11-10
 
 Status: planned. The exact former mixed serving/measurement design is preserved
-in [the pre-expansion snapshot](../sources/pre-expansion/blueprint.md).
+in [the pre-expansion snapshot](../provenance/pre-expansion/blueprint.md).
 
 ## Model artifact compatibility
 
