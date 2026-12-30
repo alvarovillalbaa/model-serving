@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "model-serving"
+version = "0.1.0"
+description = "Bounded JSONL workers for explicitly selected local model backends"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.scripts]
+model-serving = "model_serving.__main__:main"
+model-serving-batch = "model_serving.batching:main"
+model-serving-stream = "model_serving.streaming:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

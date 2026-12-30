@@ -1,12 +1,17 @@
 # model-serving
 
-Last updated: 2026-11-10
+Last updated: 2026-12-26
 
 Run explicit model artifacts behind a versioned local or hosted inference endpoint.
 
-**Status: planned.** This repository contains the product boundary, target
-interfaces, inherited requirements, and a scoped implementation backlog. It has
-no executable engine or installable package.
+The [offline decision adapter](docs/references/typed-decisions.md) accepts
+an explicitly selected readout, checks a pinned artifact and emits a
+per-request trace. It opens no sockets and uses no provider.
+
+**Status:** Local CPU workers serve pinned portable weights over stdin and
+stdout. The [loopback HTTP endpoint](docs/specs/http-chat-v1.md) exposes the
+same buffered decoder to chat clients. Streaming uses the JSONL worker.
+Public hosting remains a separate deployment decision.
 
 ## Independent consumer
 
@@ -14,10 +19,38 @@ A user can load and serve a compatible model or adapter from an external source 
 
 ## Start here
 
-Read [the specification](docs/specs/README.md),
-[implementation blueprint](docs/specs/blueprint.md), and
-[scoped backlog](docs/specs/backlog.md). The specification is usable without a
-runtime installation; implementation acceptance is still future work.
+Select the CPU reference source packages for Model Architectures, Model
+Tokenizers and Model Data. Then launch a worker with the exact model and
+tokenizer files and their independently supplied SHA-256 digests:
+
+```sh
+python3 -B -m model_serving --backend cpu-reference \
+  --model MODEL.json --model-sha256 MODEL_DIGEST \
+  --tokenizer TOKENIZER.json --tokenizer-sha256 TOKENIZER_DIGEST
+```
+
+The first stdout line is the ready receipt. Each complete input line is one
+command. Run the [protocol example](docs/specs/local-jsonl-v1.md) for chat,
+status and stop. The [theory note](docs/references/theory.md) explains prompt
+rendering, greedy decoding and token accounting. The [test guide](tests/README.md)
+uses known-answer weights and the real subprocess boundary.
+
+Use `python3 -B -m model_serving.streaming` with the same flags to opt into
+[JSONL token streaming](docs/specs/stream-jsonl-v2.md).
+Use `--backend cpu-kv` on either worker to enable
+[request-local KV decoding](docs/references/theory.md#why-cache-identity-matters).
+Use `python3 -B -m model_serving.batching --backend cpu-kv` to send up to
+four buffered chats in one command and reuse their common token prefix.
+[Batch JSONL contract](docs/specs/batch-jsonl-v1.md)
+
+## Local wheel
+
+The wheel supplies `model-serving`, `model-serving-batch` and
+`model-serving-stream`. The three commands can display help in an environment
+with just the serving wheel. To run the CPU backends, explicitly install
+compatible Model Architectures, Model Data and Model Tokenizers wheels in the
+same environment. Streaming uses Model Tokenizers for incremental UTF-8 decoding.
+[Build and verify a local wheel](../lab/docs/references/local-wheel-verification.md)
 
 ## Ownership
 

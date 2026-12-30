@@ -1,8 +1,11 @@
 # Model serving specification
 
-Last updated: 2026-11-10
+Last updated: 2026-12-26
 
-Status: planned. These target operations are not implemented commands or APIs.
+The [local JSONL worker](local-jsonl-v1.md) implements portable CPU loading,
+buffered chat and local lifecycle. Use the [streaming worker](stream-jsonl-v2.md)
+for per-token events. The [local HTTP chat adapter](http-chat-v1.md)
+serves buffered completions on an ephemeral loopback port.
 
 ## Consumer and target interface
 
@@ -31,8 +34,8 @@ The original export candidates include safetensors, compatible checkpoint
 layouts, GGUF and adapter formats; no adapter claims support before tested.
 
 Public endpoints need the owner's deployment, access, safety and budget gates.
-Local serving does not authorize public exposure. No provider is contacted by
-this planned repository.
+Local serving does not authorize public exposure. The loopback worker
+contacts no provider.
 
 ## Acceptance
 

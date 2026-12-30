@@ -1,16 +1,17 @@
 # Serving backlog
 
-Last updated: 2026-11-10
+Last updated: 2026-12-26
 
-All runtime capabilities remain planned. The
-[original mixed backlog](../sources/pre-expansion/backlog.md) is historical.
+The [local JSONL worker](local-jsonl-v1.md) covers the bounded CPU path.
+The [original mixed backlog](../sources/pre-expansion/backlog.md) is historical.
 
-- [ ] Choose one model format, local runtime and documented request protocol.
-- [ ] Validate weights/config/tokenizer/adapter bindings with content identities.
-- [ ] Implement launch, status, stop and resource-bounded request handling.
-- [ ] Return useful actual model output and explicit execution failures.
-- [ ] Emit raw timing/token/usage observations with unknown fields preserved.
-- [ ] Prove independent loading, local endpoint use, reload and teardown.
+- [x] Choose one model format, local runtime and documented request protocol.
+- [x] Check portable weights and tokenizer compatibility using pinned bytes.
+- [x] Implement launch, status, stop and resource-bounded request handling.
+- [x] Return actual model output and typed execution failures.
+- [x] Emit duration and token usage with unavailable timing fields preserved.
+- [x] Load different portable models in separate worker processes and prove teardown.
+- [x] Implement and verify a [local OpenAI-compatible buffered HTTP path](http-chat-v1.md).
 - [ ] Add optional cloud/public adapters only after access, safety and budget gates.
 
 Workload generation, concurrency sweeps, performance statistics and comparative
