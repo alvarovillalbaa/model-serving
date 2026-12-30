@@ -4,7 +4,7 @@ Last updated: 2026-12-26
 
 Status: planned. These target operations are not implemented commands or APIs.
 
-[Serving and memory estimates](decision-runtime.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/program.md)
+[Serving and memory estimates](decision-runtime.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/training-factory/README.md)
 
 ## Consumer and target interface
 
@@ -51,4 +51,4 @@ Evaluation quality/safety scoring belongs to Open Evals or another explicit
 consumer, not a second serving-owned evaluation engine.
 
 [Blueprint](blueprint.md) · [Backlog](backlog.md) ·
-[Source history](../sources/README.md)
+[Source history](../../SOURCES.md)

@@ -3,7 +3,7 @@
 Last updated: 2026-11-10
 
 All runtime capabilities remain planned. The
-[original mixed backlog](../sources/pre-expansion/backlog.md) is historical.
+[original mixed backlog](../provenance/pre-expansion/backlog.md) is historical.
 
 - [ ] Choose one model format, local runtime and documented request protocol.
 - [ ] Validate weights/config/tokenizer/adapter bindings with content identities.
