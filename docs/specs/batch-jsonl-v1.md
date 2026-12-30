@@ -33,7 +33,7 @@ The client separately measures when it decodes the complete reply. Its
 deadline covers transfer and client decoding, even when the worker's own
 execution interval fits inside the client's time budget. The one buffered
 reply gives the client one observation time for all its items.
-[Client benchmark boundary](../../../inference-benchmarks/docs/references/theory.md#replay-one-deadline-for-the-whole-buffered-reply)
+[Client benchmark boundary](../../packages/inference-benchmarks/docs/references/theory.md#replay-one-deadline-for-the-whole-buffered-reply)
 
 The attempt budget counts chat items. An admitted batch consumes a slot
 for every item, including when a later item fails validation. An invalid
@@ -46,5 +46,5 @@ at the request budget.
 This profile uses local pipes and a single buffered command at a time.
 Each batch owns its cache lifetime. Continuous scheduling, streaming of
 batch items, and hardware performance have separate acceptance scopes.
-[Model Architectures method](../../../model-architectures/docs/references/kv-decoding.md#share-an-exact-prefix-within-one-batch) ·
-[Observed Lab handoff](../../../lab/docs/results/2026/11-19/kv-prefix-batch.md)
+[Model Architectures method](https://github.com/alvarovillalbaa/model-pretraining/blob/main/packages/model-architectures/docs/references/kv-decoding.md#share-an-exact-prefix-within-one-batch) ·
+Observed Lab handoff (local Lab record `docs/results/2026/11-19/kv-prefix-batch.md`)

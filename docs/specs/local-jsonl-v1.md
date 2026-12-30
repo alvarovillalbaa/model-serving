@@ -64,7 +64,7 @@ return typed errors. Invalid artifact pins reject the launch before readiness.
 Malformed or oversized command frames end the worker with an error.
 The local benchmark checks that the length of the explicit ID list matches
 the reported completion count before it counts the reply as a success.
-[Benchmark attribution and accounting](../../../inference-benchmarks/docs/specs/jsonl-capture-v1.md#observations)
+[Benchmark attribution and accounting](../../packages/inference-benchmarks/docs/specs/jsonl-capture-v1.md#observations)
 
 The serial and batch workers share
 `model_serving.worker.pack_chat_prompt`. Offline readers can use this

@@ -3,7 +3,7 @@
 Last updated: 2026-12-26
 
 The [local JSONL worker](local-jsonl-v1.md) covers the bounded CPU path.
-The [original mixed backlog](../sources/pre-expansion/backlog.md) is historical.
+The [original mixed backlog](../provenance/pre-expansion/backlog.md) is historical.
 
 - [x] Choose one model format, local runtime and documented request protocol.
 - [x] Check portable weights and tokenizer compatibility using pinned bytes.
@@ -16,4 +16,4 @@ The [original mixed backlog](../sources/pre-expansion/backlog.md) is historical.
 
 Workload generation, concurrency sweeps, performance statistics and comparative
 reports are maintained in
-[inference-benchmarks](https://github.com/alvarovillalbaa/inference-benchmarks).
+[inference-benchmarks](../../packages/inference-benchmarks/README.md).

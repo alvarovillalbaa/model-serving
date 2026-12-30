@@ -7,11 +7,15 @@ buffered chat and local lifecycle. Use the [streaming worker](stream-jsonl-v2.md
 for per-token events. The [local HTTP chat adapter](http-chat-v1.md)
 serves buffered completions on an ephemeral loopback port.
 
+[Serving and memory estimates](decision-runtime.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/training-factory/README.md)
+
 ## Consumer and target interface
 
 A user supplies a permitted model artifact from any compatible producer.
 Neither model-pretraining, model-posttraining, Lab, nor a benchmark package is a
 required consumer dependency.
+
+Independent [workloads and comparisons](../../packages/inference-benchmarks/docs/specs/decision-workload.md) consume the endpoint and its raw telemetry.
 
 - A launch request identifies weights/config/tokenizer and optional adapter
   artifacts with formats/hashes; selects one runtime adapter; supplies resource
@@ -50,4 +54,4 @@ Evaluation quality/safety scoring belongs to Open Evals or another explicit
 consumer, not a second serving-owned evaluation engine.
 
 [Blueprint](blueprint.md) · [Backlog](backlog.md) ·
-[Source history](../sources/README.md)
+[Source history](../../SOURCES.md)

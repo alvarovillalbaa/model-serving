@@ -3,7 +3,7 @@
 Last updated: 2026-11-10
 
 Status: planned. The exact former mixed serving/measurement design is preserved
-in [the pre-expansion snapshot](../sources/pre-expansion/blueprint.md).
+in [the pre-expansion snapshot](../provenance/pre-expansion/blueprint.md).
 
 ## Model artifact compatibility
 
@@ -28,5 +28,5 @@ serving owns request execution and emitted observations.
 
 The original design's p50/p95 latency, token throughput, memory, cost and
 quantization-comparison requirements now belong to
-[inference-benchmarks](https://github.com/alvarovillalbaa/inference-benchmarks).
+[inference-benchmarks](../../packages/inference-benchmarks/README.md).
 Quality/safety evaluation remains an external evaluation consumer.

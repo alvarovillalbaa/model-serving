@@ -23,7 +23,7 @@ To reproduce the target digest, hash the UTF-8 JSON object containing
 `stream_protocol`, and `eos_token_id`. Use sorted keys, compact separators,
 and a final newline. The last two fields are specific to streaming.
 The server ID and current request count belong to the worker instance.
-[Benchmark validation](../../../inference-benchmarks/docs/references/theory.md#check-what-the-target-digest-identifies)
+[Benchmark validation](../../packages/inference-benchmarks/docs/references/theory.md#check-what-the-target-digest-identifies)
 
 Send a normal chat command with `stream: true` to receive zero or more token
 events followed by one terminal event. All stream events carry `schema`, the
@@ -34,7 +34,7 @@ requested `max_tokens` fit the advertised `context_tokens`. For example,
 a request with a 21-token prompt and a four-token budget needs 25
 positions. A 24-token worker returns an `invalid_request` terminal
 before generating any tokens, even if the model could emit EOS sooner.
-[Client-side validation and accounting](../../../inference-benchmarks/docs/references/theory.md#reserve-the-requested-output-before-counting-success)
+[Client-side validation and accounting](../../packages/inference-benchmarks/docs/references/theory.md#reserve-the-requested-output-before-counting-success)
 
 | Event | Additional fields | Meaning |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ when it reads each frame.
 The worker can finish generation successfully even when the client has
 exhausted its own transaction budget. A benchmark may retain the token
 events it decoded in time and classify the request as a timeout. Its
-deadline comes from the client clock. [Client deadline example](../../../inference-benchmarks/docs/references/theory.md#a-deadline-applies-to-the-decoded-observation)
+deadline comes from the client clock. [Client deadline example](../../packages/inference-benchmarks/docs/references/theory.md#a-deadline-applies-to-the-decoded-observation)
 
 For the byte-only tokenizer, a generated sequence of `195, 169, 259` has
 text deltas of `""`, `"é"`, and `""` when 259 is EOS. Completion usage is
@@ -70,7 +70,7 @@ Each new worker starts with zero attempts. Every admitted chat uses one
 a chat and an input that later returns `invalid_request`. Once the quota is
 exhausted, further chats return `unavailable` without advancing `attempted`.
 `status` and `stop` remain available and report the same attempt count.
-[Worked benchmark replay](../../../inference-benchmarks/docs/references/theory.md#warm-up-can-exhaust-a-request-quota)
+[Worked benchmark replay](../../packages/inference-benchmarks/docs/references/theory.md#warm-up-can-exhaust-a-request-quota)
 
 This contract is for local subprocess pipes. HTTP and hosted adapters remain
 separate transport work.

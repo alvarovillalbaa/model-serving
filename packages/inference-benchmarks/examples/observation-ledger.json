@@ -1,0 +1,29 @@
+{
+  "schema": "inference-benchmarks.observation-ledger/v1",
+  "target_id": "authored-example",
+  "workload_id": "two-overlapping-requests",
+  "token_count_rule": "authored-output-counts/v1",
+  "window": {"start_ns": 0, "end_ns": 2000000000},
+  "requests": [
+    {
+      "request_id": "completed",
+      "phase": "measurement",
+      "offered_ns": 0,
+      "started_ns": 0,
+      "finished_ns": 1000000000,
+      "outcome": "success",
+      "output_tokens": 50,
+      "first_token_ns": 100000000
+    },
+    {
+      "request_id": "interrupted",
+      "phase": "measurement",
+      "offered_ns": 500000000,
+      "started_ns": 500000000,
+      "finished_ns": 2000000000,
+      "outcome": "timeout",
+      "output_tokens": 10,
+      "first_token_ns": 800000000
+    }
+  ]
+}

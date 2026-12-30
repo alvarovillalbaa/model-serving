@@ -65,7 +65,7 @@ ends at the assistant marker. The empty assistant
 message's end marker and padding never reach the model. Packed length
 can therefore be verified from the original request and ready context
 even after the model file has been removed.
-[Prompt replay API](../specs/local-jsonl-v1.md#chat-response) · [Buffered observation checks](../../../inference-benchmarks/docs/specs/matched-batch-v1.md#replay-the-completion-content)
+[Prompt replay API](../specs/local-jsonl-v1.md#chat-response) · [Buffered observation checks](../../packages/inference-benchmarks/docs/specs/matched-batch-v1.md#replay-the-completion-content)
 
 ## Check the math through each worker
 
@@ -78,7 +78,7 @@ at `0.1` lies between the two resulting logits and picks different
 tokens for the two prompts. Lab checks both buffered backends, both
 streamed backends and the shared-prefix batch worker against these
 expected tokens, including event ordering and token accounting.
-[Worked projection](../../../model-architectures/docs/references/theory.md#keep-finite-matrix-entries-after-cancellation) · [Lab verification](../../../lab/docs/results/2026/11-21/finite-value-projection.md)
+[Worked projection](https://github.com/alvarovillalbaa/model-pretraining/blob/main/packages/model-architectures/docs/references/theory.md#keep-finite-matrix-entries-after-cancellation) · Lab verification (local Lab record `docs/results/2026/11-21/finite-value-projection.md`)
 
 ## Open and verify the artifact before readiness
 
@@ -98,7 +98,7 @@ and batch workers. The bundle also contains a second tokenizer with the
 same vocabulary projection and a different training corpus identity.
 That tokenizer has valid cached bytes under its own digest. The model
 loader checks its full identity and the worker rejects it before readiness.
-[Cross-repository verification](../../../lab/docs/results/2026/11-21/serving-artifact-launch.md)
+Cross-repository verification (local Lab record `docs/results/2026/11-21/serving-artifact-launch.md`)
 
 ## First implementation checks
 
@@ -115,9 +115,9 @@ adapter must check what its actual runtime supports. Inference-benchmarks owns
 load generation and aggregate latency/throughput methodology. Open Evals or
 another evaluator owns quality scores. The local worked comparison holds
 weights, prompts, and decoding parameters fixed and checks both logits and
-stream behavior. [Lab KV study](../../../lab/docs/results/2026/11-19/kv-decoding.md)
+stream behavior. Lab KV study (local Lab record `docs/results/2026/11-19/kv-decoding.md`)
 
-The [matched latency study](../../../lab/docs/results/2026/11-19/kv-stream-latency.md)
+The matched latency study (local Lab record `docs/results/2026/11-19/kv-stream-latency.md`)
 compares both backends at several prompt and output lengths. The first-token
 boundary includes the prompt pass. The first-to-last token boundary measures
 the remaining decode and client transport when the response has multiple
