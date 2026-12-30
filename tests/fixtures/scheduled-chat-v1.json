@@ -1,0 +1,31 @@
+{
+  "profile": "scheduled-chat-example/v1",
+  "target": {"server_id": "fixture-local", "generation": 7, "model": "fixture-dense", "tokenizer": "fixture-tok-v1"},
+  "limits": {"timeout_ms": 100, "max_in_flight": 2, "retries": 0},
+  "schedule": [
+    {"id": "warm", "at_ms": -200, "warmup": true},
+    {"id": "a", "at_ms": 0, "warmup": false},
+    {"id": "b", "at_ms": 10, "warmup": false},
+    {"id": "c", "at_ms": 20, "warmup": false},
+    {"id": "d", "at_ms": 30, "warmup": false}
+  ],
+  "observations": [
+    {"id": "warm", "generation": 7, "dispatch_ms": -200, "end_ms": -110, "status": "valid"},
+    {"id": "a", "generation": 7, "dispatch_ms": 0, "end_ms": 20, "status": "valid"},
+    {"id": "c", "generation": 7, "dispatch_ms": null, "end_ms": 20, "status": "rejected_before_dispatch"},
+    {"id": "b", "generation": 7, "dispatch_ms": 14, "end_ms": 60, "status": "valid"},
+    {"id": "d", "generation": 7, "dispatch_ms": 30, "end_ms": 130, "status": "timeout"}
+  ],
+  "expected": {
+    "scheduled": 4,
+    "dispatched": 3,
+    "valid": 2,
+    "rejected_before_dispatch": 1,
+    "timeout": 1,
+    "peak_in_flight": 2,
+    "window_ms": 130,
+    "overall_p95_ms": 100,
+    "success_p95_ms": 50,
+    "successful_requests_per_second": 15.38
+  }
+}

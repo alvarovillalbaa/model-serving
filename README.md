@@ -14,6 +14,14 @@ no executable engine or installable package.
 
 [Serving and memory estimates](docs/specs/decision-runtime.md) · [AI Lab research program](https://github.com/alvarovillalbaa/ai-lab/blob/main/docs/research/training-factory/README.md)
 
+## Serving and measurement
+
+[Inference benchmarks](packages/inference-benchmarks/README.md) share this repository with serving. Keep benchmark dispatch and aggregation independently usable against external endpoints. No runtime, benchmark engine, model or measured performance result is included. Work on the [paired workload](packages/inference-benchmarks/docs/specs/decision-workload.md) here.
+
+[2027 implementation plan](docs/roadmap/2027.md) · [Import revisions and original pull requests](docs/roadmap/imports.json)
+
+The import records preserve the main tree and the later documentation review tree. The latter is the proposed package snapshot. Compare its Git tree ID with `git rev-parse HEAD:packages/NAME` at the migration revision. History and old revision links remain in the original repository. Review any later changes there before retiring its write path.
+
 ## Independent use
 
 A user can load and serve a compatible model or adapter from an external source without installing a training tool or benchmark harness. Clients receive an explicit endpoint/protocol binding.
@@ -31,7 +39,7 @@ This component owns model loading/format compatibility, runtime adapters,
 endpoint launch/status/stop, request handling, serving resource limits and
 observable per-request timing and resource telemetry.
 
-[inference-benchmarks](https://github.com/alvarovillalbaa/inference-benchmarks)
+[inference-benchmarks](packages/inference-benchmarks/README.md)
 owns workload design, load generation, latency/throughput/memory/cost
 measurement methodology and comparative reports. Training/export producers
 supply model artifacts; generic evaluation and promotion remain external.

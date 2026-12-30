@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "imports": [
+    {
+      "source": "alvarovillalbaa/inference-benchmarks",
+      "subdirectory": "packages/inference-benchmarks",
+      "main": {
+        "commit": "41fa1638a5cae18e0169858c43fe678205a134dd",
+        "tree": "bdd91e0f9f88744fe32e4d198b7d40ce6fe1cbbc",
+        "files": 11
+      },
+      "review": {
+        "commit": "dd1f22d6d814250f2b110970cae3eebf65daa2cd",
+        "tree": "1cc1f7b4c50d4964c19bb175319faf9dad8f6e2c",
+        "files": 14
+      },
+      "open_pr": "https://github.com/alvarovillalbaa/inference-benchmarks/pull/1"
+    }
+  ]
+}
