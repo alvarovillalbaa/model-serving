@@ -15,4 +15,4 @@ All runtime capabilities remain planned. The
 
 Workload generation, concurrency sweeps, performance statistics and comparative
 reports are maintained in
-[inference-benchmarks](https://github.com/alvarovillalbaa/inference-benchmarks).
+[inference-benchmarks](../../packages/inference-benchmarks/README.md).
